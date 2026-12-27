@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+data/*.parquet
+data/*.npy
+data/*.npz
+models/candidate_*.joblib
+models/vectorizer_*.joblib
+models/*.joblib

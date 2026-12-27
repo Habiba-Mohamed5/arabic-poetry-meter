@@ -1,0 +1,480 @@
+{
+  "candidates": {
+    "word_nb": {
+      "features": "word",
+      "dev_accuracy": 0.2634,
+      "dev_macro_f1": 0.1832,
+      "fit_seconds": 0.1
+    },
+    "word_lr": {
+      "features": "word",
+      "dev_accuracy": 0.3627,
+      "dev_macro_f1": 0.3284,
+      "fit_seconds": 14.1
+    },
+    "char_lr": {
+      "features": "char",
+      "dev_accuracy": 0.5277,
+      "dev_macro_f1": 0.5176,
+      "fit_seconds": 112.6
+    }
+  },
+  "dataset": {
+    "name": "PoetryMTEB/ArabicPoetryMeterClassification",
+    "url": "https://huggingface.co/datasets/PoetryMTEB/ArabicPoetryMeterClassification",
+    "license": "CC-BY-4.0",
+    "rows": 55440,
+    "meters": 14,
+    "label_counts": {
+      "khafeef": 5001,
+      "baseet": 5000,
+      "rajaz": 5000,
+      "wafer": 5000,
+      "taweel": 5000,
+      "saree": 5000,
+      "kamel": 5000,
+      "ramal": 5000,
+      "mutakareb": 5000,
+      "munsareh": 4448,
+      "mujtath": 2122,
+      "madeed": 1406,
+      "mutadarak": 1262,
+      "hazaj": 1201
+    },
+    "diacritised_share": 0.896
+  },
+  "split": {
+    "train": 40055,
+    "dev": 7069,
+    "test": 8316,
+    "seed": 42
+  },
+  "model": {
+    "name": "TF-IDF char 1-5 + word 1-2 n-grams -> linear SVM (C=0.5)",
+    "features": 240427,
+    "trained_on": 47124,
+    "train_seconds": 28.1
+  },
+  "test": {
+    "accuracy": 0.539,
+    "macro_f1": 0.5305,
+    "weighted_f1": 0.5328,
+    "majority_baseline": 0.0925,
+    "per_meter": {
+      "baseet": {
+        "precision": 0.5588,
+        "recall": 0.6383,
+        "f1-score": 0.5959,
+        "support": 752.0
+      },
+      "hazaj": {
+        "precision": 0.6932,
+        "recall": 0.3631,
+        "f1-score": 0.4766,
+        "support": 168.0
+      },
+      "kamel": {
+        "precision": 0.5747,
+        "recall": 0.6684,
+        "f1-score": 0.618,
+        "support": 760.0
+      },
+      "khafeef": {
+        "precision": 0.5272,
+        "recall": 0.5362,
+        "f1-score": 0.5317,
+        "support": 759.0
+      },
+      "madeed": {
+        "precision": 0.567,
+        "recall": 0.2391,
+        "f1-score": 0.3364,
+        "support": 230.0
+      },
+      "mujtath": {
+        "precision": 0.6946,
+        "recall": 0.4653,
+        "f1-score": 0.5573,
+        "support": 303.0
+      },
+      "munsareh": {
+        "precision": 0.5108,
+        "recall": 0.4523,
+        "f1-score": 0.4798,
+        "support": 681.0
+      },
+      "mutadarak": {
+        "precision": 0.7658,
+        "recall": 0.6798,
+        "f1-score": 0.7202,
+        "support": 178.0
+      },
+      "mutakareb": {
+        "precision": 0.5054,
+        "recall": 0.496,
+        "f1-score": 0.5007,
+        "support": 758.0
+      },
+      "rajaz": {
+        "precision": 0.4533,
+        "recall": 0.3981,
+        "f1-score": 0.4239,
+        "support": 756.0
+      },
+      "ramal": {
+        "precision": 0.4862,
+        "recall": 0.5382,
+        "f1-score": 0.5109,
+        "support": 719.0
+      },
+      "saree": {
+        "precision": 0.4284,
+        "recall": 0.3926,
+        "f1-score": 0.4097,
+        "support": 731.0
+      },
+      "taweel": {
+        "precision": 0.6496,
+        "recall": 0.8285,
+        "f1-score": 0.7282,
+        "support": 752.0
+      },
+      "wafer": {
+        "precision": 0.5214,
+        "recall": 0.5553,
+        "f1-score": 0.5378,
+        "support": 769.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        480,
+        1,
+        40,
+        21,
+        1,
+        1,
+        44,
+        2,
+        15,
+        25,
+        26,
+        27,
+        43,
+        26
+      ],
+      [
+        2,
+        61,
+        5,
+        14,
+        2,
+        5,
+        4,
+        0,
+        21,
+        10,
+        18,
+        13,
+        1,
+        12
+      ],
+      [
+        51,
+        0,
+        508,
+        35,
+        3,
+        2,
+        17,
+        2,
+        18,
+        27,
+        32,
+        30,
+        17,
+        18
+      ],
+      [
+        23,
+        0,
+        45,
+        407,
+        0,
+        6,
+        16,
+        2,
+        29,
+        33,
+        69,
+        33,
+        36,
+        60
+      ],
+      [
+        28,
+        1,
+        6,
+        21,
+        55,
+        2,
+        21,
+        2,
+        5,
+        10,
+        42,
+        23,
+        7,
+        7
+      ],
+      [
+        2,
+        8,
+        9,
+        19,
+        4,
+        141,
+        9,
+        4,
+        19,
+        19,
+        18,
+        25,
+        3,
+        23
+      ],
+      [
+        47,
+        1,
+        46,
+        27,
+        5,
+        4,
+        308,
+        5,
+        35,
+        52,
+        22,
+        48,
+        32,
+        49
+      ],
+      [
+        5,
+        0,
+        6,
+        2,
+        0,
+        2,
+        9,
+        121,
+        2,
+        7,
+        15,
+        4,
+        2,
+        3
+      ],
+      [
+        28,
+        3,
+        29,
+        30,
+        6,
+        8,
+        33,
+        1,
+        376,
+        40,
+        32,
+        52,
+        39,
+        81
+      ],
+      [
+        57,
+        5,
+        57,
+        38,
+        6,
+        6,
+        45,
+        5,
+        50,
+        301,
+        46,
+        65,
+        34,
+        41
+      ],
+      [
+        44,
+        2,
+        37,
+        55,
+        9,
+        6,
+        22,
+        5,
+        34,
+        37,
+        387,
+        36,
+        25,
+        20
+      ],
+      [
+        64,
+        5,
+        55,
+        28,
+        5,
+        9,
+        46,
+        5,
+        46,
+        64,
+        60,
+        287,
+        37,
+        20
+      ],
+      [
+        10,
+        1,
+        11,
+        15,
+        1,
+        0,
+        9,
+        1,
+        23,
+        13,
+        9,
+        4,
+        623,
+        32
+      ],
+      [
+        18,
+        0,
+        30,
+        60,
+        0,
+        11,
+        20,
+        3,
+        71,
+        26,
+        20,
+        23,
+        60,
+        427
+      ]
+    ],
+    "classes": [
+      "baseet",
+      "hazaj",
+      "kamel",
+      "khafeef",
+      "madeed",
+      "mujtath",
+      "munsareh",
+      "mutadarak",
+      "mutakareb",
+      "rajaz",
+      "ramal",
+      "saree",
+      "taweel",
+      "wafer"
+    ]
+  },
+  "environment": {
+    "python": "3.10.12",
+    "scikit_learn": "1.7.2",
+    "cpu_count": 1,
+    "note": "built on 1 vCPU / 2 GB RAM, no GPU"
+  },
+  "ablation_no_diacritics": {
+    "accuracy": 0.4563,
+    "macro_f1": 0.4499,
+    "train_seconds": 19.2,
+    "note": "same model and split, vowel marks removed from the input"
+  },
+  "probability_model": {
+    "name": "SGD logistic regression on the same features",
+    "accuracy": 0.5293,
+    "macro_f1": 0.5252,
+    "note": "used by the browser demo, which needs probabilities"
+  },
+  "samples": {
+    "baseet": {
+      "verse": "وارض بمر القضا تنج من الخطر * واسأل من اللَه كشف البؤس والضرر",
+      "confidence": 0.968
+    },
+    "hazaj": {
+      "verse": "كَجَيبِ الدِفنِسِ الورها * ءَ ريعَت وَهيَ تَستَفلي",
+      "confidence": 0.924
+    },
+    "kamel": {
+      "verse": "ولقد يموتُ المرءُ قبل مماتِه * ولقد يعودُ المرءُ قبل مَعادِه",
+      "confidence": 0.971
+    },
+    "khafeef": {
+      "verse": "بَلْ تَمَادَتْ عَلَى التَّجَاهُلِ آبَا * ءٌ تَقَفَّتْ آثَارِهَا الأَبناءُ",
+      "confidence": 0.957
+    },
+    "madeed": {
+      "verse": "وَبِما صَبَّحَها في ذُراها * مِنهُ بَعدَ القَتلِ نَهبٌ وَشَلُّ",
+      "confidence": 0.927
+    },
+    "mujtath": {
+      "verse": "وحب دنيا ذميمه * من كل خير عقيمه",
+      "confidence": 0.95
+    },
+    "munsareh": {
+      "verse": "وكنتِ للخُرَّدِ الحسانِ فأص * بَحْتِ لِهَيْقٍ خليطُهُ شَبَبُهْ",
+      "confidence": 0.967
+    },
+    "mutadarak": {
+      "verse": "فعجيب منه تنهّده * قد بكّى اللّيل فأدمعه",
+      "confidence": 0.973
+    },
+    "mutakareb": {
+      "verse": "قَطَعتُ إِذا خَبَّ رَيعانُها * بِعَرفاءَ تَنهَضُ في آدِها",
+      "confidence": 0.953
+    },
+    "rajaz": {
+      "verse": "قَد مَلَّكوا الأَبعَدَ أَمرَ بَيتِهم * وَحَكَّموه في العَشائر الدُنى",
+      "confidence": 0.935
+    },
+    "ramal": {
+      "verse": "يا رسول اللَه إني فائزٌ * يا رسول اللَه مهما كنت لي",
+      "confidence": 0.968
+    },
+    "saree": {
+      "verse": "لا تنكر المعشوق في خدّه * دم الشهيد الصابر المغرم",
+      "confidence": 0.935
+    },
+    "taweel": {
+      "verse": "يَقولونَ لَيلى عِلجَةٌ نَبَطِيَّةٌ * وَقَد حَبَّبَت لَيلى إِلَيَّ المَوالِيا",
+      "confidence": 0.987
+    },
+    "wafer": {
+      "verse": "تَحَيَّرَتِ العُقولُ وَما أَساءَت * دَوائِبُ في التُقى مُتَهَجِّداتُ",
+      "confidence": 0.937
+    }
+  },
+  "demo_model": {
+    "features": 30579,
+    "accuracy": 0.5261,
+    "macro_f1": 0.5312,
+    "note": "top 25k features of the same model, runs in the browser"
+  },
+  "confident_miss": {
+    "verse": "أَلا يا حامِلي بادِر فَإِنّي * غَريبٌ بَينَهُم في مُستَقَرّي",
+    "label": "wafer",
+    "predicted": "taweel",
+    "confidence": 0.933
+  }
+}

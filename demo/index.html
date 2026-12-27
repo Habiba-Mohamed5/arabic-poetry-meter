@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بحر البيت · Arabic Poetry Meter</title>
+<style>
+  :root {
+    --ink: #17140f;
+    --paper: #f6f1e7;
+    --muted: #7a6f5f;
+    --rule: #ddd3c2;
+    --accent: #9a5b32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Times New Roman", serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 44px 22px 70px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 30px; }
+  h1 { font-size: 40px; margin: 0 0 6px; font-weight: 700; letter-spacing: 0; }
+  .latin {
+    font-family: ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
+    direction: ltr;
+    text-align: left;
+  }
+  header .latin { font-size: 13px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  header p { margin: 10px 0 0; font-size: 17px; color: #3d362c; }
+  label.field { display: block; font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+  textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 16px 18px;
+    font-family: inherit;
+    font-size: 22px;
+    line-height: 2;
+    color: var(--ink);
+    background: #fffdf8;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    resize: vertical;
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+  button {
+    font-family: inherit;
+    font-size: 17px;
+    padding: 9px 20px;
+    color: #fffdf8;
+    background: var(--ink);
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent); }
+  #examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #examples button {
+    font-size: 14px;
+    padding: 5px 12px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+  }
+  #examples button:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+  .toggle { display: flex; align-items: center; gap: 7px; font-size: 15px; color: var(--muted); }
+  .toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
+  #result { margin-top: 34px; opacity: 0; transition: opacity .25s ease; }
+  #result.visible { opacity: 1; }
+  .verdict-box { border-top: 1px solid var(--rule); padding-top: 20px; }
+  .verdict-label { font-size: 13px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  #verdict { font-size: 34px; font-weight: 700; margin: 4px 0 0; }
+  #verdict-sub { font-size: 14px; color: var(--muted); margin: 2px 0 22px; }
+  .score { display: grid; grid-template-columns: 150px 1fr 62px; gap: 12px; align-items: center; padding: 6px 0; }
+  .score .meter b { font-weight: 600; font-size: 19px; }
+  .score .meter i { display: block; font-family: ui-sans-serif, system-ui, Arial, sans-serif; font-style: normal; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .score .bar { height: 9px; background: #e7dfd0; border-radius: 5px; overflow: hidden; }
+  .score .bar span { display: block; height: 100%; background: #b9a98f; }
+  .score.best .bar span { background: var(--accent); }
+  .score .pct { font-family: ui-sans-serif, system-ui, Arial, sans-serif; font-size: 13px; color: var(--muted); text-align: left; direction: ltr; }
+  .score.best .pct { color: var(--accent); font-weight: 600; }
+  footer { margin-top: 44px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; color: var(--muted); }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="latin">Arabic Poetry Meter · بحر البيت</div>
+    <h1>بحر البيت</h1>
+    <p>اكتب بيتاً من الشعر العربي، ويقول لك النموذج بحره من بين أربعة عشر بحراً.</p>
+  </header>
+
+  <label class="field" for="input">البيت</label>
+  <textarea id="input" placeholder="أَلا لَيتَ الشَبابَ يَعودُ يَوماً * فَأُخبِرَهُ بِما فَعَلَ المَشيبُ" spellcheck="false"></textarea>
+
+  <div class="controls">
+    <button id="go" type="button">حدّد البحر</button>
+    <label class="toggle"><input id="diacritics" type="checkbox" checked> احسب التشكيل</label>
+  </div>
+  <div id="examples"></div>
+
+  <div id="result">
+    <div class="verdict-box">
+      <div class="verdict-label latin">predicted meter</div>
+      <p id="verdict"></p>
+      <p id="verdict-sub"></p>
+    </div>
+    <div id="scores"></div>
+  </div>
+
+  <footer class="latin">
+    <b>Accuracy <span id="accuracy">–</span>%</b> on 8,316 held-out verses across 14 meters (majority baseline 9.3%).
+    Model: TF-IDF character and word n-grams with a linear classifier, running in this page.
+    Numbers come from <code>reports/metrics.json</code>.
+  </footer>
+</div>
+
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
